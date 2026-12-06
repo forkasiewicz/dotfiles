@@ -5,6 +5,11 @@ DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 SKIP=(".git" "install.sh")
 
+linked_count=0
+skipped_dir_count=0
+skipped_other_count=0
+skipped_dirs=()
+
 log() { echo "[dotfiles] $*"; }
 
 is_skipped() {
@@ -25,6 +30,8 @@ link() {
     elif [[ -e "$dest" ]]; then
         if [[ -d "$dest" ]]; then
             log "skipping real directory: $dest"
+            ((skipped_dir_count += 1))
+            skipped_dirs+=("$dest")
             return
         fi
         log "removing file: $dest"
@@ -33,10 +40,11 @@ link() {
 
     mkdir -p "$(dirname "$dest")"
     ln -s "$src" "$dest"
+    ((linked_count += 1))
     log "linked $dest -> $src"
 }
 
-# .zshrc → ~/
+# .zshrc -> ~/
 if [[ -f "$DOTFILES_DIR/.zshrc" ]]; then
     link "$DOTFILES_DIR/.zshrc" "$HOME/.zshrc"
 fi
@@ -52,6 +60,7 @@ if [[ -d "$DOTFILES_DIR/.config" ]]; then
             link "$item" "$HOME/.config/$name"
         else
             log "skipping non-directory config item: $item"
+            ((skipped_other_count += 1))
         fi
     done
 fi
@@ -63,9 +72,20 @@ for item in "$DOTFILES_DIR"/.[!.]* "$DOTFILES_DIR"/*; do
     name="$(basename "$item")"
 
     is_skipped "$name" && continue
-    [[ "$name" == ".config" ]] && continue
+    [[ "$name" == ".config" || "$name" == ".zshrc" ]] && continue
 
     link "$item" "$HOME/$name"
 done
 
+log "--- overview ---"
+log "symlinks created: $linked_count"
+log "skipped (existing directory): $skipped_dir_count"
+if (( skipped_dir_count > 0 )); then
+    for d in "${skipped_dirs[@]}"; do
+        log "  - $d"
+    done
+fi
+if (( skipped_other_count > 0 )); then
+    log "skipped (non-directory in .config): $skipped_other_count"
+fi
 log "done"
