@@ -1,4 +1,4 @@
-macos-titlebar-style = hidden
+# macos-titlebar-style = hidden
 # Everforest dark medium, based on https://github.com/sainnhe/everforest.
 background = #000000
 foreground = #d3c6aa
@@ -46,3 +46,5 @@ keybind = super+digit_8=text:\x00\x38
 
 keybind = super+t=text:\x00\x63
 keybind = super+w=text:\x00\x78
+keybind = ctrl+tab=text:\x00\x6e
+keybind = ctrl+shift+tab=text:\x00\x70
