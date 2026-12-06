@@ -77,6 +77,15 @@ for item in "$DOTFILES_DIR"/.[!.]* "$DOTFILES_DIR"/*; do
     link "$item" "$HOME/$name"
 done
 
+# OS-specific ghostty config
+ghostty_dir="$DOTFILES_DIR/.config/ghostty"
+if [[ -d "$ghostty_dir" ]]; then
+    case "$(uname -s)" in
+        Darwin) link "$ghostty_dir/macos.conf" "$ghostty_dir/os.conf" ;;
+        Linux)  link "$ghostty_dir/linux.conf" "$ghostty_dir/os.conf" ;;
+    esac
+fi
+
 log "--- overview ---"
 log "symlinks created: $linked_count"
 log "skipped (existing directory): $skipped_dir_count"
