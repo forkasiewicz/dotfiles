@@ -1,4 +1,5 @@
-# macos-titlebar-style = hidden
+macos-titlebar-style = native
+
 # Everforest dark medium, based on https://github.com/sainnhe/everforest.
 background = #000000
 foreground = #d3c6aa
