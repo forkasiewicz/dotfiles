@@ -51,3 +51,6 @@ fi
 if [[ -o interactive && -z "$TMUX" && "$TERM_PROGRAM" == "ghostty" ]] && command -v tmux >/dev/null 2>&1; then
   exec tmux new-session -A -s main
 fi
+
+# opencode
+export PATH=/home/realdealness/.opencode/bin:$PATH
